@@ -10,25 +10,25 @@ export const CATEGORY_GRADIENTS = {
 };
 
 export const DEFAULT_CATEGORY_IMAGES = {
-  'Stand-Up Comedy': '/images/comedy-show.jpg',
-  Movies: '/images/movie-imax.jpg',
+  'Stand-Up Comedy': '/images/samay-poster.jpg',
+  Movies: '/images/avengers-doomsday.jpg',
   'Music & Concerts': '/images/concert-live.jpg',
   'Tech & Workshops': '/images/tech-summit.jpg',
   'Arts & Culture': '/images/concert-live.jpg',
   'Sports & Fitness': '/images/marathon-run.jpg',
   'Business & Networking': '/images/tech-summit.jpg',
-  'Food & Comedy': '/images/comedy-show.jpg',
+  'Food & Comedy': '/images/samay-poster.jpg',
 };
 
 export const PRESET_POSTERS = [
-  { label: 'Samay Raina', url: '/images/samay-raina.jpg' },
+  { label: 'Samay Raina Poster', url: '/images/samay-poster.jpg' },
   { label: 'Avengers: Doomsday', url: '/images/avengers-doomsday.jpg' },
+  { label: 'King (SRK) Poster', url: '/images/king-poster.jpg' },
+  { label: 'Maatrubhumi Poster', url: '/images/maatrubhumi-poster.jpg' },
   { label: 'Dune Poster', url: '/images/dune-3.jpg' },
-  { label: 'Zakir Khan', url: '/images/zakir-khan.jpg' },
-  { label: 'Stand-Up Stage', url: '/images/comedy-show.jpg' },
+  { label: 'Zakir Khan Poster', url: '/images/zakir-poster.jpg' },
+  { label: 'Bassi Poster', url: '/images/bassi-poster.jpg' },
   { label: 'Live Concert', url: '/images/concert-live.jpg' },
-  { label: 'Tech Summit', url: '/images/tech-summit.jpg' },
-  { label: 'Marathon', url: '/images/marathon-run.jpg' },
 ];
 
 export const getCategoryGradient = (category) =>
