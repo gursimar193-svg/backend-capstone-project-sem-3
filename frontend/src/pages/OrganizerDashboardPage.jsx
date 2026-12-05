@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import api from '../api/client';
 import { useToast } from '../context/ToastContext';
-import { formatDate, formatPrice } from '../utils/eventVisuals';
+import { formatDate, formatPrice, PRESET_POSTERS } from '../utils/eventVisuals';
 
 const CATEGORIES = [
   'Stand-Up Comedy',
@@ -36,6 +36,7 @@ const emptyForm = {
   vipPrice: 899,
   totalSeats: 100,
   tags: '',
+  imageUrl: '',
   promoCode: '',
   promoDiscountPercent: 0,
   status: 'upcoming',
@@ -103,11 +104,34 @@ const OrganizerDashboardPage = () => {
       vipPrice: ev.vipPrice ?? '',
       totalSeats: ev.totalSeats,
       tags: (ev.tags || []).join(', '),
+      imageUrl: ev.imageUrl || '',
       promoCode: ev.promoCode || '',
       promoDiscountPercent: ev.promoDiscountPercent || 0,
       status: ev.status || 'upcoming',
     });
     setShowEventModal(true);
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 900;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.82);
+        setForm((prev) => ({ ...prev, imageUrl: compressed }));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveEvent = async (e) => {
@@ -479,6 +503,56 @@ const OrganizerDashboardPage = () => {
                     value={form.promoDiscountPercent}
                     onChange={(e) => setForm({ ...form, promoDiscountPercent: e.target.value })}
                   />
+                </div>
+
+                <div className="form-field full">
+                  <label className="form-label">Event Picture (Paste URL, Upload Image, or Choose Preset)</label>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    <input
+                      type="text"
+                      className="input-control"
+                      style={{ flex: 1, minWidth: 220 }}
+                      placeholder="https://... or ./images/comedy-show.png"
+                      value={form.imageUrl}
+                      onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+                    />
+                    <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>
+                      Upload Photo
+                      <input
+                        type="file"
+                        accept="image/*"
+                        style={{ display: 'none' }}
+                        onChange={handleImageUpload}
+                      />
+                    </label>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+                    {PRESET_POSTERS.map((p) => (
+                      <button
+                        key={p.url}
+                        type="button"
+                        className={`pill ${form.imageUrl === p.url ? 'active' : ''}`}
+                        style={{ padding: '4px 10px', fontSize: '0.75rem' }}
+                        onClick={() => setForm({ ...form, imageUrl: p.url })}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                  {form.imageUrl && (
+                    <img
+                      src={form.imageUrl}
+                      alt="Event preview"
+                      style={{
+                        marginTop: 10,
+                        width: '100%',
+                        height: 140,
+                        objectFit: 'cover',
+                        borderRadius: 10,
+                        border: '1px solid #e2e8f0',
+                      }}
+                    />
+                  )}
                 </div>
 
                 <div className="form-field full">

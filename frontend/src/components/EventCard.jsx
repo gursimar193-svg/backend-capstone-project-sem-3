@@ -1,12 +1,14 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, MapPin, Heart, Star, ArrowRight } from 'lucide-react';
-import { formatDate, formatPrice, getCategoryGradient } from '../utils/eventVisuals';
+import { formatDate, formatPrice, getCategoryGradient, getEventImage } from '../utils/eventVisuals';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
 const EventCard = ({ event }) => {
   const { user, isEventSaved, toggleSavedEvent } = useAuth();
   const { showToast } = useToast();
+  const [imgError, setImgError] = useState(false);
   const saved = isEventSaved(event._id);
 
   const handleBookmark = async (e) => {
@@ -38,12 +40,27 @@ const EventCard = ({ event }) => {
       ? `Only ${event.availableSeats} left`
       : `${event.availableSeats} seats`;
 
+  const bannerImg = !imgError ? getEventImage(event) : '';
+
   return (
     <article className="event-card">
       <div
         className="event-banner"
         style={{ background: getCategoryGradient(event.category) }}
       >
+        {bannerImg && (
+          <>
+            <img
+              src={bannerImg}
+              alt={event.title}
+              className="event-banner-img"
+              loading="lazy"
+              onError={() => setImgError(true)}
+            />
+            <div className="event-banner-overlay" />
+          </>
+        )}
+
         <div className="event-banner-top">
           <span className="cat-badge">{event.category}</span>
           <button

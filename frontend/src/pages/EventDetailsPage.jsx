@@ -14,7 +14,7 @@ import {
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { formatDate, formatPrice, getCategoryGradient } from '../utils/eventVisuals';
+import { formatDate, formatPrice, getCategoryGradient, getEventImage } from '../utils/eventVisuals';
 import TicketPassModal from '../components/TicketPassModal';
 
 const EventDetailsPage = () => {
@@ -162,7 +162,15 @@ const EventDetailsPage = () => {
 
       <div className="details-grid">
         <div>
-          <div className="details-hero" style={{ background: getCategoryGradient(event.category) }}>
+          <div
+            className="details-hero"
+            style={{
+              backgroundImage: `linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.48)), url(${getEventImage(event)})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundColor: '#1e1b4b',
+            }}
+          >
             <span className="cat-badge">{event.category}</span>
             <h1 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', margin: '12px 0 10px' }}>
               {event.title}

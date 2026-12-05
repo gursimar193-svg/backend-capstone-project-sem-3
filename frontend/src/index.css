@@ -419,13 +419,37 @@ button, input, select, textarea {
 
 .event-banner {
   position: relative;
-  height: 158px;
+  height: 184px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: #fff;
   overflow: hidden;
+}
+
+.event-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.event-card:hover .event-banner-img {
+  transform: scale(1.05);
+}
+
+.event-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.42) 0%,
+    rgba(15, 23, 42, 0.15) 45%,
+    rgba(15, 23, 42, 0.72) 100%
+  );
 }
 
 .event-banner-top {

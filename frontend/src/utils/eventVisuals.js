@@ -9,8 +9,35 @@ export const CATEGORY_GRADIENTS = {
   'Food & Comedy': 'linear-gradient(135deg, #e11d48 0%, #f97316 100%)',
 };
 
+export const DEFAULT_CATEGORY_IMAGES = {
+  'Stand-Up Comedy': '/images/comedy-show.jpg',
+  Movies: '/images/movie-imax.jpg',
+  'Music & Concerts': '/images/concert-live.jpg',
+  'Tech & Workshops': '/images/tech-summit.jpg',
+  'Arts & Culture': '/images/concert-live.jpg',
+  'Sports & Fitness': '/images/marathon-run.jpg',
+  'Business & Networking': '/images/tech-summit.jpg',
+  'Food & Comedy': '/images/comedy-show.jpg',
+};
+
+export const PRESET_POSTERS = [
+  { label: 'Stand-Up Comedy', url: '/images/comedy-show.jpg' },
+  { label: 'IMAX Sci-Fi Movie', url: '/images/movie-imax.jpg' },
+  { label: 'Cinema Action', url: '/images/movie-cinema.jpg' },
+  { label: 'Live Concert', url: '/images/concert-live.jpg' },
+  { label: 'Tech Summit', url: '/images/tech-summit.jpg' },
+  { label: 'Marathon / Sports', url: '/images/marathon-run.jpg' },
+];
+
 export const getCategoryGradient = (category) =>
   CATEGORY_GRADIENTS[category] || 'linear-gradient(135deg, #312e81 0%, #4f46e5 100%)';
+
+export const getEventImage = (event) => {
+  if (event?.imageUrl && event.imageUrl.trim()) {
+    return event.imageUrl.trim();
+  }
+  return DEFAULT_CATEGORY_IMAGES[event?.category] || '/images/concert-live.jpg';
+};
 
 export const formatDate = (isoDate) => {
   if (!isoDate) return 'TBD';
