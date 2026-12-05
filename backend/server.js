@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
@@ -15,10 +17,25 @@ dotenv.config();
 
 const app = express();
 
+const allowedOrigins = [
+  process.env.CLIENT_URL || 'http://localhost:5173',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:5500',
+  'http://127.0.0.1:5500',
+  'http://localhost:5000',
+  'http://127.0.0.1:5000',
+];
+
 // Core middleware
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, true);
+    },
     credentials: true,
   })
 );
@@ -34,7 +51,7 @@ if (process.env.NODE_ENV !== 'test') {
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,
-    service: 'EventPulse Capstone API',
+    service: 'Pulse Event Capstone API',
     timestamp: new Date().toISOString(),
   });
 });
@@ -43,6 +60,18 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/bookings', bookingRoutes);
+
+// Serve built React frontend so http://localhost:5000 runs the full live website
+const frontendDistPath = path.resolve(__dirname, '../frontend/dist');
+if (fs.existsSync(frontendDistPath)) {
+  app.use(express.static(frontendDistPath));
+  app.get('*', (req, res, next) => {
+    if (req.originalUrl.startsWith('/api')) {
+      return next();
+    }
+    res.sendFile(path.join(frontendDistPath, 'index.html'));
+  });
+}
 
 // 404 & centralized error handler
 app.use(notFound);
@@ -54,11 +83,11 @@ const startServer = async () => {
   await connectDB();
   const seedResult = await seedDatabase({ reset: false });
   if (seedResult.seeded) {
-    console.log(`Initial demo data seeded (${seedResult.eventsCount} events).`);
+    console.log(`Initial demo data seeded (${seedResult.eventsCount} events & shows).`);
   }
 
   app.listen(PORT, () => {
-    console.log(`EventPulse Backend running on http://localhost:${PORT}`);
+    console.log(`Pulse Event Live Server running on http://localhost:${PORT}`);
   });
 };
 

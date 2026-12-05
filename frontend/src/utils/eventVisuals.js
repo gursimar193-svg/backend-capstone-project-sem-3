@@ -1,4 +1,6 @@
 export const CATEGORY_GRADIENTS = {
+  'Stand-Up Comedy': 'linear-gradient(135deg, #be123c 0%, #f97316 100%)',
+  Movies: 'linear-gradient(135deg, #0f172a 0%, #7c3aed 100%)',
   'Music & Concerts': 'linear-gradient(135deg, #4f46e5 0%, #ec4899 100%)',
   'Tech & Workshops': 'linear-gradient(135deg, #0f172a 0%, #2563eb 100%)',
   'Arts & Culture': 'linear-gradient(135deg, #7c3aed 0%, #f59e0b 100%)',

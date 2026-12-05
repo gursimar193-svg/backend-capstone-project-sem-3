@@ -24,7 +24,7 @@ const Navbar = () => {
           <span className="brand-mark">
             <Ticket size={19} />
           </span>
-          <span>EventPulse</span>
+          <span>Pulse Event</span>
         </Link>
 
         <nav className={`nav-links ${menuOpen ? 'open' : ''}`}>

@@ -78,12 +78,12 @@ const HomePage = () => {
         <div className="container hero-grid">
           <div>
             <span className="hero-badge">
-              <Sparkles size={14} /> Live Events &amp; Instant Digital Passes
+              <Sparkles size={14} /> Stand-Up Shows, Movies &amp; Live Events
             </span>
-            <h1>Discover unforgettable events. Book seats in seconds.</h1>
+            <h1>Book stand-up comedy, movie premieres &amp; live shows in seconds.</h1>
             <p>
-              Explore concerts, tech summits, workshops, comedy nights, and cultural festivals across India.
-              Instant QR passes, promo discounts, and seamless organizer check-in.
+              Grab tickets for Samay Raina, Bassi, Zakir Khan, IMAX movie blockbusters like Avengers:
+              Doomsday &amp; King, concerts, and workshops with instant QR passes and promo codes.
             </p>
 
             <form className="hero-search" onSubmit={handleSearchSubmit}>
@@ -91,7 +91,7 @@ const HomePage = () => {
                 <Search size={18} />
                 <input
                   type="text"
-                  placeholder="Search events, venues, tags, or cities..."
+                  placeholder="Search Samay Raina, Avengers, King, cities, or venues..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                 />

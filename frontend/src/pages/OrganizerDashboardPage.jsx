@@ -14,6 +14,8 @@ import { useToast } from '../context/ToastContext';
 import { formatDate, formatPrice } from '../utils/eventVisuals';
 
 const CATEGORIES = [
+  'Stand-Up Comedy',
+  'Movies',
   'Music & Concerts',
   'Tech & Workshops',
   'Arts & Culture',

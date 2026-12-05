@@ -6,5 +6,8 @@
   "search.exclude": {
     "**/node_modules": true,
     "**/dist": true
-  }
+  },
+  "liveServer.settings.root": "/frontend/dist",
+  "liveServer.settings.CustomBrowser": "chrome",
+  "liveServer.settings.port": 5500
 }

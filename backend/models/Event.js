@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 
 const EVENT_CATEGORIES = [
+  'Stand-Up Comedy',
+  'Movies',
   'Music & Concerts',
   'Tech & Workshops',
   'Arts & Culture',

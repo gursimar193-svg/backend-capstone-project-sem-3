@@ -2,7 +2,13 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run Full Stack (Backend + Frontend)",
+      "label": "Build Frontend for Live Server",
+      "type": "shell",
+      "command": "npm --prefix frontend run build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Full Stack (Backend + Frontend Dev)",
       "type": "shell",
       "command": "npm run dev",
       "problemMatcher": [],

@@ -6,8 +6,8 @@ const Footer = () => {
       <div className="container footer-inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Ticket size={18} color="#818cf8" />
-          <strong>EventPulse</strong>
-          <span style={{ color: '#94a3b8' }}>— Event Management &amp; Ticket Booking System</span>
+          <strong>Pulse Event</strong>
+          <span style={{ color: '#94a3b8' }}>— Stand-Up Shows, Movies &amp; Live Event Booking</span>
         </div>
         <div style={{ color: '#94a3b8' }}>
           Full Stack MERN Capstone Project &bull; React &bull; Node.js &bull; Express &bull; MongoDB

@@ -38,7 +38,7 @@ const RegisterPage = () => {
       <div className="auth-card">
         <h1 style={{ fontSize: '1.6rem', marginBottom: 6 }}>Create your account</h1>
         <p style={{ color: '#64748b', fontSize: '0.92rem', marginBottom: 22 }}>
-          Join EventPulse as an attendee or an event organizer.
+          Join Pulse Event as an attendee or an event organizer.
         </p>
 
         <form onSubmit={handleSubmit}>

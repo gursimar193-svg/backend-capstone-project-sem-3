@@ -4,11 +4,17 @@
     {
       "type": "node",
       "request": "launch",
-      "name": "Debug Backend API (server.js)",
+      "name": "Pulse Event: Live Website (Open in Chrome)",
       "skipFiles": ["<node_internals>/**"],
       "program": "${workspaceFolder}/backend/server.js",
       "cwd": "${workspaceFolder}/backend",
-      "envFile": "${workspaceFolder}/backend/.env"
+      "envFile": "${workspaceFolder}/backend/.env",
+      "preLaunchTask": "Build Frontend for Live Server",
+      "serverReadyAction": {
+        "pattern": "Pulse Event Live Server running on (http://localhost:[0-9]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
     }
   ]
 }

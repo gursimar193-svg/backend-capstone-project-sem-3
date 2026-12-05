@@ -1,4 +1,4 @@
-# EventPulse — Event Management & Ticket Booking System (MERN Capstone)
+# Pulse Event — Stand-Up Shows, Movies & Event Ticket Booking System (MERN Capstone)
 
 **Theme Selected:** Theme 6 — Event Management & Ticket Booking System  
 **Tech Stack:** MongoDB, Express.js, React.js (Vite), Node.js (MERN Stack)
@@ -7,7 +7,7 @@
 
 ## 1. Project Overview
 
-**EventPulse** is a full-stack Event Management & Ticket Booking web application built with the MERN stack. It separates the **Backend REST API** (`backend/`) and **Frontend SPA** (`frontend/`) cleanly while connecting them via JWT authentication, role-based authorization (`user` and `organizer`), atomic MongoDB seat reservations, and interactive UI dashboards.
+**Pulse Event** is a full-stack Event, Stand-Up Comedy & Movie Ticket Booking web application built with the MERN stack. It separates the **Backend REST API** (`backend/`) and **Frontend SPA** (`frontend/`) cleanly while connecting them via JWT authentication, role-based authorization (`user` and `organizer`), atomic MongoDB seat reservations, and interactive UI dashboards.
 
 ### Core Features (PDF Requirements)
 - **User & Organizer Authentication:** Signup, login, logout, profile management, JWT + HTTP-only cookie authentication, and bcrypt password hashing.
@@ -132,8 +132,13 @@ npm run dev
 ```
 
 ### Demo Credentials (Auto-seeded on first run)
-- **Attendee Account:** `student@eventpulse.com` / `Password123!`
-- **Organizer Account:** `organizer@eventpulse.com` / `Password123!`
+- **Attendee Account:** `student@pulseevent.com` / `Password123!`
+- **Organizer Account:** `organizer@pulseevent.com` / `Password123!`
+
+### Launch Live Website in Chrome from VS Code
+1. Open the project folder in VS Code (`C:\Users\Simar\Desktop\capstone project backend`).
+2. Press **`Ctrl + F5`** (or **Run → Run Without Debugging**).
+3. VS Code automatically builds `frontend/dist`, starts `backend/server.js`, and opens Google Chrome at **`http://localhost:5000`** with the full live **Pulse Event** website.
 
 ---
 

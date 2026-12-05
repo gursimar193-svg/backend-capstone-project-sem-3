@@ -79,7 +79,7 @@ const LoginPage = () => {
               className="btn btn-secondary btn-sm"
               disabled={submitting}
               onClick={() =>
-                performLogin({ email: 'student@eventpulse.com', password: 'Password123!' })
+                performLogin({ email: 'student@pulseevent.com', password: 'Password123!' })
               }
             >
               Demo User
@@ -89,7 +89,7 @@ const LoginPage = () => {
               className="btn btn-secondary btn-sm"
               disabled={submitting}
               onClick={() =>
-                performLogin({ email: 'organizer@eventpulse.com', password: 'Password123!' })
+                performLogin({ email: 'organizer@pulseevent.com', password: 'Password123!' })
               }
             >
               Demo Organizer
