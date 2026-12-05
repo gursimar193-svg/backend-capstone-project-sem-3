@@ -16,6 +16,27 @@
   "settings": {
     "files.exclude": {
       "**/node_modules": true
-    }
+    },
+    "liveServer.settings.root": "/frontend/dist",
+    "liveServer.settings.CustomBrowser": "chrome",
+    "liveServer.settings.port": 5500
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Pulse Event: Run Live Website (Chrome)",
+        "skipFiles": ["<node_internals>/**"],
+        "program": "${workspaceFolder:Backend (Node + Express + MongoDB)}/server.js",
+        "cwd": "${workspaceFolder:Backend (Node + Express + MongoDB)}",
+        "envFile": "${workspaceFolder:Backend (Node + Express + MongoDB)}/.env",
+        "env": {
+          "OPEN_BROWSER": "true"
+        },
+        "console": "integratedTerminal"
+      }
+    ]
   }
 }

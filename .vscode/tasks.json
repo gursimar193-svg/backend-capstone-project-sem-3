@@ -2,15 +2,9 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build Frontend for Live Server",
+      "label": "Start Pulse Event Live Website",
       "type": "shell",
-      "command": "npm --prefix frontend run build",
-      "problemMatcher": []
-    },
-    {
-      "label": "Run Full Stack (Backend + Frontend Dev)",
-      "type": "shell",
-      "command": "npm run dev",
+      "command": "npm run start:live",
       "problemMatcher": [],
       "group": {
         "kind": "build",
@@ -18,15 +12,15 @@
       }
     },
     {
-      "label": "Run Backend Only",
+      "label": "Run Full Stack Dev (Hot Reload)",
       "type": "shell",
-      "command": "npm --prefix backend run dev",
+      "command": "npm run dev",
       "problemMatcher": []
     },
     {
-      "label": "Run Frontend Only",
+      "label": "Build Frontend for Live Server",
       "type": "shell",
-      "command": "npm --prefix frontend run dev",
+      "command": "npm --prefix frontend run build",
       "problemMatcher": []
     },
     {

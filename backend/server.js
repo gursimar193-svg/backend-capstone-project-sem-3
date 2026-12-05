@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { exec } = require('child_process');
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
@@ -79,6 +80,17 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
+const openInBrowser = (url) => {
+  if (process.env.OPEN_BROWSER !== 'true') return;
+  const cmd =
+    process.platform === 'win32'
+      ? `start "" "${url}"`
+      : process.platform === 'darwin'
+      ? `open "${url}"`
+      : `xdg-open "${url}"`;
+  exec(cmd, () => {});
+};
+
 const startServer = async () => {
   await connectDB();
   const seedResult = await seedDatabase({ reset: false });
@@ -86,8 +98,20 @@ const startServer = async () => {
     console.log(`Initial demo data seeded (${seedResult.eventsCount} events & shows).`);
   }
 
-  app.listen(PORT, () => {
-    console.log(`Pulse Event Live Server running on http://localhost:${PORT}`);
+  const server = app.listen(PORT, () => {
+    const url = `http://localhost:${PORT}`;
+    console.log(`Pulse Event Live Server running on ${url}`);
+    openInBrowser(url);
+  });
+
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      const url = `http://localhost:${PORT}`;
+      console.log(`Pulse Event is already running on ${url}`);
+      openInBrowser(url);
+      process.exit(0);
+    }
+    throw err;
   });
 };
 
