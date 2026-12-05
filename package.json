@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "render-build": "npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
     "start:live": "node -e \"require('child_process').spawn(process.execPath, ['server.js'], { cwd: 'backend', stdio: 'inherit', env: { ...process.env, OPEN_BROWSER: 'true' } })\"",
     "tunnel": "node -e \"const p=require('path'),fs=require('fs'),cf=p.join(process.env.LOCALAPPDATA||'','cloudflared','cloudflared.exe');require('child_process').spawn(fs.existsSync(cf)?cf:'cloudflared',['tunnel','--url','http://127.0.0.1:5000','--no-autoupdate'],{stdio:'inherit'})\"",
     "dev:backend": "npm --prefix backend run dev",
