@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Full Stack (Backend + Frontend)",
+      "type": "shell",
+      "command": "npm run dev",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Run Backend Only",
+      "type": "shell",
+      "command": "npm --prefix backend run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Frontend Only",
+      "type": "shell",
+      "command": "npm --prefix frontend run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Seed Sample MongoDB Data",
+      "type": "shell",
+      "command": "npm --prefix backend run seed",
+      "problemMatcher": []
+    }
+  ]
+}

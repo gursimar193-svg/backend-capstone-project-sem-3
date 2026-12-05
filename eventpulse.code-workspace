@@ -1,0 +1,21 @@
+{
+  "folders": [
+    {
+      "name": "Backend (Node + Express + MongoDB)",
+      "path": "backend"
+    },
+    {
+      "name": "Frontend (React + Vite)",
+      "path": "frontend"
+    },
+    {
+      "name": "Project Root & Docs",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true
+    }
+  }
+}
