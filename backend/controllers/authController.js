@@ -3,7 +3,7 @@ const User = require('../models/User');
 const Event = require('../models/Event');
 
 const signToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+  return jwt.sign({ id }, process.env.JWT_SECRET || 'pulse_event_capstone_dev_secret', {
     expiresIn: process.env.JWT_EXPIRE || '7d',
   });
 };

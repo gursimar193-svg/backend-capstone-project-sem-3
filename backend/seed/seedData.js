@@ -104,7 +104,7 @@ const seedDatabase = async ({ reset = false } = {}) => {
       description:
         'Marvel Studios monumental cinematic event directed by Anthony & Joe Russo, starring Robert Downey Jr. as Doctor Doom alongside Chris Evans and Chris Hemsworth. Experience multiversal action in crystal-clear IMAX 3D.',
       category: 'Movies',
-      date: new Date('2026-12-17T19:30:00'),
+      date: daysFromNow(12),
       time: '19:30',
       venue: 'PVR ICON IMAX, Select Citywalk',
       city: 'New Delhi',
@@ -125,7 +125,7 @@ const seedDatabase = async ({ reset = false } = {}) => {
       description:
         'Shah Rukh Khan returns to the big screen alongside Suhana Khan and Deepika Padukone in this high-octane holiday action thriller. Book Standard Multiplex or Insignia VIP Recliner seats now.',
       category: 'Movies',
-      date: new Date('2026-12-24T20:15:00'),
+      date: daysFromNow(19),
       time: '20:15',
       venue: 'INOX Laserplex, R City Mall',
       city: 'Mumbai',
@@ -146,7 +146,7 @@ const seedDatabase = async ({ reset = false } = {}) => {
       description:
         'Denis Villeneuve concludes the epic sci-fi saga starring Timothee Chalamet, Zendaya, Florence Pugh, and Robert Pattinson. Presented in expanded IMAX aspect ratio with earth-shaking sound.',
       category: 'Movies',
-      date: new Date('2026-12-18T18:45:00'),
+      date: daysFromNow(13),
       time: '18:45',
       venue: 'Cinepolis IMAX, Orion Mall',
       city: 'Bengaluru',
@@ -370,7 +370,9 @@ const seedDatabase = async ({ reset = false } = {}) => {
 if (require.main === module) {
   (async () => {
     try {
-      await mongoose.connect(process.env.MONGO_URI);
+      await mongoose.connect(
+        process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/eventpulse_capstone'
+      );
       console.log('Connected to MongoDB for seeding...');
       const result = await seedDatabase({ reset: true });
       console.log('Seed complete:', result);

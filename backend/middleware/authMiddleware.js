@@ -21,7 +21,10 @@ const protect = async (req, res, next) => {
       });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET || 'pulse_event_capstone_dev_secret'
+    );
     const user = await User.findById(decoded.id).select('-password');
 
     if (!user) {
