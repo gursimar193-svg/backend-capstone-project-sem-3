@@ -21,12 +21,14 @@ export const DEFAULT_CATEGORY_IMAGES = {
 };
 
 export const PRESET_POSTERS = [
-  { label: 'Stand-Up Comedy', url: '/images/comedy-show.jpg' },
-  { label: 'IMAX Sci-Fi Movie', url: '/images/movie-imax.jpg' },
-  { label: 'Cinema Action', url: '/images/movie-cinema.jpg' },
+  { label: 'Samay Raina', url: '/images/samay-raina.jpg' },
+  { label: 'Avengers: Doomsday', url: '/images/avengers-doomsday.jpg' },
+  { label: 'Dune Poster', url: '/images/dune-3.jpg' },
+  { label: 'Zakir Khan', url: '/images/zakir-khan.jpg' },
+  { label: 'Stand-Up Stage', url: '/images/comedy-show.jpg' },
   { label: 'Live Concert', url: '/images/concert-live.jpg' },
   { label: 'Tech Summit', url: '/images/tech-summit.jpg' },
-  { label: 'Marathon / Sports', url: '/images/marathon-run.jpg' },
+  { label: 'Marathon', url: '/images/marathon-run.jpg' },
 ];
 
 export const getCategoryGradient = (category) =>
