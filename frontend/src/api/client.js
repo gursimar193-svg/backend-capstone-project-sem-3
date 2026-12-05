@@ -3,9 +3,9 @@ import axios from 'axios';
 const resolveApiBaseUrl = () => {
   if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL;
   if (typeof window !== 'undefined') {
-    const port = window.location.port;
+    const { port, hostname, protocol } = window.location;
     if (port && port !== '5000' && port !== '5173') {
-      return 'http://localhost:5000/api';
+      return `${protocol}//${hostname}:5000/api`;
     }
   }
   return '/api';

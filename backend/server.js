@@ -98,7 +98,7 @@ const startServer = async () => {
     console.log(`Initial demo data seeded (${seedResult.eventsCount} events & shows).`);
   }
 
-  const server = app.listen(PORT, () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     const url = `http://localhost:${PORT}`;
     console.log(`Pulse Event Live Server running on ${url}`);
     openInBrowser(url);
