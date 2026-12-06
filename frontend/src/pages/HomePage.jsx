@@ -11,6 +11,7 @@ const HomePage = () => {
   const [categories, setCategories] = useState([]);
   const [cities, setCities] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState('');
 
   const [searchInput, setSearchInput] = useState('');
   const [filters, setFilters] = useState({
@@ -37,6 +38,7 @@ const HomePage = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       setLoading(true);
+      setApiError('');
       try {
         const params = {};
         if (filters.q) params.q = filters.q;
@@ -47,8 +49,12 @@ const HomePage = () => {
 
         const { data } = await api.get('/events', { params });
         setEvents(data.events || []);
-      } catch {
+      } catch (err) {
         setEvents([]);
+        setApiError(
+          err.response?.data?.message ||
+            'Backend API on port 5000 is not reachable. Start it with "npm run start:live" or press Ctrl+F5 in VS Code.'
+        );
       } finally {
         setLoading(false);
       }
@@ -203,6 +209,18 @@ const HomePage = () => {
         {loading ? (
           <div className="spinner-center">
             <p>Loading upcoming events...</p>
+          </div>
+        ) : apiError ? (
+          <div className="empty-state">
+            <h3>Could not connect to Pulse Event Backend</h3>
+            <p style={{ color: '#64748b', margin: '8px 0 16px' }}>{apiError}</p>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setFilters((prev) => ({ ...prev }))}
+            >
+              Retry Connection
+            </button>
           </div>
         ) : events.length === 0 ? (
           <div className="empty-state">
