@@ -11,10 +11,12 @@ const signToken = (id) => {
 const sendAuthResponse = (user, statusCode, res) => {
   const token = signToken(user._id);
 
+  const isProd = process.env.NODE_ENV === 'production';
+
   res.cookie('token', token, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    sameSite: isProd ? 'none' : 'lax',
+    secure: isProd,
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 

@@ -5,6 +5,7 @@ services:
     plan: free
     buildCommand: npm run render-build
     startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
@@ -13,4 +14,6 @@ services:
       - key: JWT_EXPIRE
         value: 7d
       - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
         sync: false
